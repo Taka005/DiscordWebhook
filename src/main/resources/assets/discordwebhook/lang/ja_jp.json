@@ -1,0 +1,8 @@
+{
+  "discordwebhook.server.starting": "サーバーを起動しています...",
+  "discordwebhook.server.started": "サーバーが起動しました！",
+  "discordwebhook.server.stopping": "サーバーを停止しています...",
+  "discordwebhook.server.stopped": "サーバーが停止しました。",
+  "discordwebhook.player.join": "%s が参加しました！",
+  "discordwebhook.player.leave": "%s が退出しました。"
+}

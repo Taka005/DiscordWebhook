@@ -1,0 +1,8 @@
+{
+  "discordwebhook.server.starting": "Server Starting!",
+  "discordwebhook.server.started": "Server Started!",
+  "discordwebhook.server.stopping": "Server Stopping!",
+  "discordwebhook.server.stopped": "Server Stopped!",
+  "discordwebhook.player.join": "%s joined!",
+  "discordwebhook.player.leave": "%s left!"
+}
