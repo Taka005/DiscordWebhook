@@ -58,7 +58,11 @@ public class WebhookHandler {
     }
 
     public static void post(String data) {
-        if(data.isBlank()) return;
+        post(data, false);
+    }
+
+    public static void post(String data, boolean awaitCompletion) {
+        if (data.isBlank()) return;
         String uri = Config.WEBHOOK_URI;
 
         if (Objects.equals(uri, "") || !webhookRegexPattern.matcher(uri).find()) {
@@ -76,7 +80,7 @@ public class WebhookHandler {
                 .timeout(timeout)
                 .build();
 
-        httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+        var future = httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenAccept(response -> {
                     if (response.statusCode() >= 400) {
                         Main.LOGGER.error("Discord Webhook Error ({}): {}", response.statusCode(), response.body());
@@ -86,5 +90,13 @@ public class WebhookHandler {
                     Main.LOGGER.error("Failed to send webhook", ex);
                     return null;
                 });
+
+        if (awaitCompletion) {
+            try {
+                future.get(5, java.util.concurrent.TimeUnit.SECONDS);
+            } catch (Exception e) {
+                Main.LOGGER.error("Timed out or interrupted while waiting for shutdown webhook", e);
+            }
+        }
     }
 }

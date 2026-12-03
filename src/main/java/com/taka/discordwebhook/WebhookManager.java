@@ -48,11 +48,11 @@ public class WebhookManager {
 
     public static void playerLeaveEvent(String playerName) {
         String data = WebhookHandler.assembleMessage(Component.translatable("discordwebhook.player.leave",playerName).getString(), Config.SERVER_NAME, Colors.RED.colorCode);
-        WebhookHandler.post(data);
+        WebhookHandler.post(data, true);
     }
 
     public static void playerDiedEvent(String reason) {
         String data = WebhookHandler.assembleMessage(reason, Config.SERVER_NAME, Colors.RED.colorCode);
-        WebhookHandler.post(data);
+        WebhookHandler.post(data, true);
     }
 }
