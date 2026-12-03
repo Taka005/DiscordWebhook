@@ -2,10 +2,12 @@ package com.taka.discordwebhook;
 
 import com.taka.discordwebhook.config.NeoConfig;
 import com.taka.discordwebhook.config.Config;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
 import net.neoforged.neoforge.event.ServerChatEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -31,8 +33,9 @@ public class Main {
 
     public Main(IEventBus modEventBus, ModContainer modContainer)
     {
-        modEventBus.register(this);
         modEventBus.register(NeoConfig.class);
+        modEventBus.addListener(this::onCommonSetup);
+        modEventBus.addListener(this::onServerSetup);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, NeoConfig.SPEC);
 
@@ -46,7 +49,10 @@ public class Main {
         NeoForge.EVENT_BUS.addListener(Main::onPlayerDied);
     }
 
-    @SubscribeEvent
+    private void onServerSetup(final FMLDedicatedServerSetupEvent event) {
+        event.enqueueWork(LanguageManager::applyMyModJapanese);
+    }
+
     public void onCommonSetup(final FMLCommonSetupEvent event) {
         WebhookManager.init(null, Executors.newVirtualThreadPerTaskExecutor());
     }

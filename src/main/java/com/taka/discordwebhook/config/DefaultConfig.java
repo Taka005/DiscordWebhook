@@ -32,29 +32,23 @@ public class DefaultConfig {
                         
             # Server starting
             event-server-starting-enabled=false
-            event-server-starting-message=Server Starting!
                         
             # Server started
             event-server-started-enabled=true
-            event-server-started-message=Server Started!
                         
             # Server stopping
             event-server-stopping-enabled=false
-            event-server-stopping-message=Server Stopping!
                         
             # Server stopped
             event-server-stopped-enabled=true
-            event-server-stopped-message=Server Stopped!
                         
             # Player join
             # %s = username of player
             event-player-join-enabled=true
-            event-player-join-message=%s joined!
                         
             # Player leave
             # %s = username of player
             event-player-leave-enabled=true
-            event-player-leave-message=%s left!
             
             # Player death
             event-player-died-enabled=true
