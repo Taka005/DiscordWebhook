@@ -4,5 +4,6 @@
   "discordwebhook.server.stopping": "Server Stopping!",
   "discordwebhook.server.stopped": "Server Stopped!",
   "discordwebhook.player.join": "%s joined!",
-  "discordwebhook.player.leave": "%s left!"
+  "discordwebhook.player.leave": "%s left!",
+  "discordwebhook.player.advancement": "%s has reached progress [%s]"
 }

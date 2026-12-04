@@ -3,7 +3,6 @@ package com.taka.discordwebhook;
 import com.taka.discordwebhook.config.Config;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
-
 import java.nio.file.Path;
 import java.util.concurrent.ExecutorService;
 
@@ -56,8 +55,8 @@ public class WebhookManager {
         WebhookHandler.post(data, true);
     }
 
-    public static void playerAdvancementEvent(String playerName,String title, String uuid) {
-        String data = WebhookHandler.assembleMessage(title, playerName, Colors.BLUE.colorCode, uuid);
+    public static void playerAdvancementEvent(String playerName,String title) {
+        String data = WebhookHandler.assembleMessage(Component.translatable("discordwebhook.player.advancement",playerName,title).getString(), Config.SERVER_NAME, Colors.BLUE.colorCode);
         WebhookHandler.post(data);
     }
 }

@@ -104,10 +104,9 @@ public class Main {
             if (!display.shouldAnnounceChat()) return;
 
             String playerName = event.getEntity().getName().getString();
-            String uuid = event.getEntity().getUUID().toString();
             String title = display.getTitle().getString();
 
-            WebhookManager.playerAdvancementEvent(playerName, uuid, title);
+            WebhookManager.playerAdvancementEvent(playerName, title);
         });
     }
 }
