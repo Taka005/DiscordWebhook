@@ -46,6 +46,7 @@ public class Main {
         NeoForge.EVENT_BUS.addListener(Main::onPlayerJoin);
         NeoForge.EVENT_BUS.addListener(Main::onPlayerLeave);
         NeoForge.EVENT_BUS.addListener(Main::onPlayerDied);
+        NeoForge.EVENT_BUS.addListener(Main::onPlayerAdvancement);
     }
 
     private void onServerSetup(final FMLDedicatedServerSetupEvent event) {
