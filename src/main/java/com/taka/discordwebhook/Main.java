@@ -2,10 +2,8 @@ package com.taka.discordwebhook;
 
 import com.taka.discordwebhook.config.NeoConfig;
 import com.taka.discordwebhook.config.Config;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
 import net.neoforged.neoforge.event.ServerChatEvent;
@@ -14,6 +12,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.entity.player.AdvancementEvent;
 import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
@@ -70,8 +69,6 @@ public class Main {
     }
 
     private static void onServerStarted(ServerStartedEvent event) {
-        if (!Config.EVENT_SERVER_STARTED_ENABLED) return;
-
         WebhookManager.serverStartedEvent();
     }
 
@@ -82,28 +79,34 @@ public class Main {
     }
 
     private static void onServerStopped(ServerStoppedEvent event) {
-        if (!Config.EVENT_SERVER_STOPPED_ENABLED) return;
-
         WebhookManager.serverStoppedEvent();
     }
 
     private static void onPlayerJoin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!Config.EVENT_PLAYER_JOIN_ENABLED) return;
-
         WebhookManager.playerJoinedEvent(event.getEntity().getName().getString());
     }
 
     private static void onPlayerLeave(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (!Config.EVENT_PLAYER_LEAVE_ENABLED) return;
-
         WebhookManager.playerLeaveEvent(event.getEntity().getName().getString());
     }
 
     private static void onPlayerDied(LivingDeathEvent event) {
-        if (!Config.EVENT_PLAYER_DIED_ENABLED) return;
-
         if (event.getEntity() instanceof Player player) {
             WebhookManager.playerDiedEvent(event.getSource().getLocalizedDeathMessage(player).getString());
         }
+    }
+
+    private static void onPlayerAdvancement(AdvancementEvent.AdvancementEarnEvent event) {
+        var advancement = event.getAdvancement().value();
+
+        advancement.display().ifPresent(display -> {
+            if (!display.shouldAnnounceChat()) return;
+
+            String playerName = event.getEntity().getName().getString();
+            String uuid = event.getEntity().getUUID().toString();
+            String title = display.getTitle().getString();
+
+            WebhookManager.playerAdvancementEvent(playerName, uuid, title);
+        });
     }
 }

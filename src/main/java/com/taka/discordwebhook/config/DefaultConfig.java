@@ -33,24 +33,7 @@ public class DefaultConfig {
             # Server starting
             event-server-starting-enabled=false
                         
-            # Server started
-            event-server-started-enabled=true
-                        
             # Server stopping
             event-server-stopping-enabled=false
-                        
-            # Server stopped
-            event-server-stopped-enabled=true
-                        
-            # Player join
-            # %s = username of player
-            event-player-join-enabled=true
-                        
-            # Player leave
-            # %s = username of player
-            event-player-leave-enabled=true
-            
-            # Player death
-            event-player-died-enabled=true
             """;
 }

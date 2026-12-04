@@ -33,28 +33,9 @@ public class NeoConfig
             .comment("Server starting")
             .define("event-server-starting-enabled", false);
 
-    private static final ModConfigSpec.BooleanValue EVENT_SERVER_STARTED_ENABLED = BUILDER
-            .comment("Server started")
-            .define("event-server-started-enabled", true);
-
     private static final ModConfigSpec.BooleanValue EVENT_SERVER_STOPPING_ENABLED = BUILDER
             .comment("Server stopping")
             .define("event-server-stopping-enabled", false);
-    private static final ModConfigSpec.BooleanValue EVENT_SERVER_STOPPED_ENABLED = BUILDER
-            .comment("Server stopped")
-            .define("event-server-stopped-enabled", true);
-
-    private static final ModConfigSpec.BooleanValue EVENT_PLAYER_JOIN_ENABLED = BUILDER
-            .comment("Player join", "%s = username of player")
-            .define("event-player-join-enabled", true);
-
-    private static final ModConfigSpec.BooleanValue EVENT_PLAYER_LEAVE_ENABLED = BUILDER
-            .comment("Player leave", "%s = username of player")
-            .define("event-player-leave-enabled", true);
-
-    private static final ModConfigSpec.BooleanValue EVENT_PLAYER_DIED_ENABLED = BUILDER
-            .comment("Player death")
-            .define("event-player-died-enabled", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
@@ -62,9 +43,7 @@ public class NeoConfig
     static void onLoad(final ModConfigEvent event) {
         Config.init(WEBHOOK_URI.get(), SERVER_NAME.get(), USER_AVATAR_URL.get(),
                 WEBHOOK_MODE.get(), CLASSIC_MESSAGE_FORMAT.get(), EVENT_PLAYER_MESSAGE_ENABLED.get(), EVENT_SERVER_STARTING_ENABLED.get(),
-                EVENT_SERVER_STARTED_ENABLED.get(), EVENT_SERVER_STOPPING_ENABLED.get(),
-                EVENT_SERVER_STOPPED_ENABLED.get(), EVENT_PLAYER_JOIN_ENABLED.get(),
-                EVENT_PLAYER_LEAVE_ENABLED.get(), EVENT_PLAYER_DIED_ENABLED.get());
+                EVENT_SERVER_STOPPING_ENABLED.get());
     }
 
     private static boolean verifyWebhookMode(final Object obj) {

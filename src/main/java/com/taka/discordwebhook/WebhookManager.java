@@ -55,4 +55,9 @@ public class WebhookManager {
         String data = WebhookHandler.assembleMessage(reason, Config.SERVER_NAME, Colors.RED.colorCode);
         WebhookHandler.post(data, true);
     }
+
+    public static void playerAdvancementEvent(String playerName,String title, String uuid) {
+        String data = WebhookHandler.assembleMessage(title, playerName, Colors.BLUE.colorCode, uuid);
+        WebhookHandler.post(data);
+    }
 }
